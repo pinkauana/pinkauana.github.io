@@ -1,0 +1,806 @@
+/* ========================================
+   Tournament 1st Edition — Custom Styles
+   ======================================== */
+
+   /* 
+Base spotlight concept from http://www.rwe-uk.com/blog/comments/rich_css_spotlight_with_elliptical_gradients_in_safari_chrome_firefox/
+
+Lamp effect supported by Chrome and Safari, but not Firefox. Spotlight effect supported in all three.
+*/
+
+html {
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+main {
+    position: relative;
+}
+
+/* ---------- Header ---------- */
+.header-bg {
+    background: linear-gradient(#000f16, rgba(0, 26, 39, 0) 100%);
+    position: relative;
+    z-index: 3;
+}
+
+.header-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 245px;
+    background: url("../img/header-union.png") top center / cover no-repeat;
+    pointer-events: none;
+}
+
+.header-bg .container {
+    position: relative;
+    z-index: 1;
+}
+
+.header-logo {
+    max-height: 56px;
+    width: auto;
+}
+
+/* Center logo on smaller screens; left-aligned on md+ */
+@media (max-width: 767.98px) {
+    .header-bg .container {
+        justify-content: center;
+    }
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+    position: relative;
+    overflow-x: clip;
+    padding: 0 0;
+}
+
+/* Trophy: flush against header, no margin/padding (mobile) */
+.hero-trophy {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* Text overlay on top of the trophy (mobile) */
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 0 1rem;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    line-height: 1.3;
+    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.hero-title-accent {
+    font-weight: 900;
+}
+
+.hero-lead {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 100;
+    max-width: 557px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-lead strong {
+    color: var(--bs-secondary);
+}
+
+/* ---------- Hero Desktop (md+) ---------- */
+.hero-desktop {
+    min-height: 700px;
+    padding: 0 2rem;
+    gap: 2rem;
+}
+
+.hero-trophy-col {
+    position: relative;
+    width: 55%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hero-trophy-desktop {
+    position: relative;
+    z-index: 1;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 700px;
+}
+
+.hero-text-col {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-text-col .hero-lead {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+@media (min-width: 992px) {
+    .hero-desktop {
+        padding: 0 4rem;
+        gap: 0rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .hero-overlay {
+        padding: 0 1rem 3rem;
+    }
+}
+
+/* ---------- Hero Stars ---------- */
+
+.hero-stars {
+    position: absolute;
+    top: 0;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%);
+}
+
+.star {
+    position: absolute;
+    width: calc(var(--star-size) * 4);
+    height: calc(var(--star-size) * 4);
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+    background: radial-gradient(circle, currentColor 0%, rgba(255,255,255,0.3) 15%, rgba(255,255,255,0.08) 40%, transparent 70%) !important;
+    filter: blur(0.6px);
+    box-shadow: none;
+}
+
+.star::before,
+.star::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    box-shadow: 
+        0 0 6px currentColor,
+        0 0 14px currentColor,
+        0 0 28px currentColor,
+        0 0 42px currentColor;
+    filter: blur(0.4px);
+}
+
+.star::before {
+    width: calc(var(--star-size) * 0.6);
+    height: calc(var(--star-size) * 6);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.star::after {
+    width: calc(var(--star-size) * 0.6);
+    height: calc(var(--star-size) * 6);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.star--distant {
+    width: var(--star-size);
+    height: var(--star-size);
+    background: currentColor !important;
+    border-radius: 50%;
+    filter: blur(0.4px);
+    box-shadow: 0 0 3px currentColor, 0 0 6px currentColor;
+}
+
+.star--distant::before,
+.star--distant::after {
+    display: none;
+}
+
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(0.8);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2);
+    }
+}
+
+/* ---------- Hero Desktop Spotlight ---------- */
+
+.hero-section {
+    position: relative;
+    overflow-x: clip;
+}
+
+.spotlight-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.spotlight_swivel {
+    position: absolute;
+
+    left: 50%;
+    bottom: 40px;
+
+    width: 200px;
+    height: 1800px;
+
+    transform: translateX(-50%);
+    transform-origin: center bottom;
+
+    pointer-events: none;
+    z-index: 0;
+
+    animation: rotate_spotlight var(--beam-duration, 12s) ease-in-out infinite;
+    animation-delay: var(--beam-delay, 0s);
+    opacity: var(--beam-opacity, 1);
+}
+
+.lamp {
+    position: absolute;
+
+    left: 50%;
+    bottom: 70px;
+
+    width: var(--lamp-width, 55px);
+    height: var(--lamp-height, 700px);
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse at bottom,
+        rgba(31,181,253,.55) 0%,
+        rgba(31,181,253,.30) 20%,
+        rgba(31,181,253,.12) 45%,
+        transparent 75%
+    );
+
+    filter: blur(12px);
+}
+
+.hero-trophy-col {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text-col {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes rotate_spotlight {
+    0% {
+        transform: translateX(-50%) rotate(var(--rot-min, -70deg));
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(var(--rot-max, 70deg));
+    }
+
+    100% {
+        transform: translateX(-50%) rotate(var(--rot-min, -70deg));
+    }
+}
+
+/* ---------- Rankings (shared) ---------- */
+.rank-section {
+    position: relative;
+}
+
+.rank-medal {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.rank-first .rank-medal {
+    width: 124px;
+    height: 124px;
+}
+
+.rank-place-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.rank-first .rank-place-label {
+    font-size: 3rem;
+}
+
+.rank-team-name {
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.rank-first .rank-team-name {
+    font-size: 2.25rem;
+}
+
+.rank-gold { color: #ffaf02; }
+.rank-silver { color: #cacaca; }
+.rank-bronze { color: #df8b41; }
+.rank-blue { color: var(--bs-secondary); }
+
+.rank-divider {
+    height: 4px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    margin-top: 2rem;
+}
+
+.rank-divider__fill {
+    height: 100%;
+    width: 68%;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- 1st Place ---------- */
+.rank-first-card {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.33) 2%, rgba(0, 0, 0, 0.66) 97%);
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .rank-first-card {
+        margin-top: -170px;
+        position: relative;
+        z-index: 10;
+    }
+}
+
+.rank-first-watermark {
+    position: absolute;
+    right: 5%;
+    top: 0;
+    width: min(40%, 435px);
+    opacity: 0.15;
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+/* ---------- Player Cards ---------- */
+.player-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.player-card__team-logo {
+    width: 72px;
+    height: auto;
+    margin-bottom: -1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.player-card__portrait {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.player-card--gold .player-card__portrait {
+    border: 2px solid #ffc702;
+    background: linear-gradient(180deg, rgba(255, 199, 2, 0.3) 9%, rgba(255, 199, 2, 0) 100%);
+}
+
+.player-card--gold .player-card__portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 20%, #FFAF02 100%);
+    pointer-events: none;
+}
+
+.player-card--silver .player-card__portrait {
+    border: 2px solid #cacaca;
+    background: linear-gradient(180deg, rgba(202, 202, 202, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.player-card--bronze .player-card__portrait {
+    border: 2px solid #df8b41;
+    background: linear-gradient(180deg, rgba(223, 139, 65, 0.3) 0%, rgba(223, 139, 65, 0) 70%);
+}
+
+.player-card--blue .player-card__portrait {
+    border: 2px solid var(--bs-secondary);
+    background: linear-gradient(180deg, rgba(31, 181, 253, 0.3) 0%, rgba(31, 181, 253, 0) 100%);
+}
+
+.player-card__portrait img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.player-card__info {
+    margin-top: 0.5rem;
+}
+
+.player-card--gold .player-card__info {
+    background: url("../img/card-name-plate.png") center / contain no-repeat;
+    padding: 0.5rem 1rem;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.player-card--gold .player-card__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #001a27;
+}
+
+.player-card--gold .player-card__country {
+    font-size: 1rem;
+    color: #001a27;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.player-card__country img {
+    height: 1em;
+    width: auto;
+}
+
+.player-card--silver .player-card__name,
+.player-card--bronze .player-card__name,
+.player-card--blue .player-card__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.player-card--silver .player-card__country { color: #cacaca; }
+.player-card--bronze .player-card__country { color: #df8b41; }
+.player-card--blue .player-card__country { color: var(--bs-secondary); }
+
+.player-card--silver .player-card__country,
+.player-card--bronze .player-card__country,
+.player-card--blue .player-card__country {
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+/* ---------- Coach Badge ---------- */
+.coach-badge {
+    background: rgba(0, 0, 0, 0.5);
+    font-size: 1.375rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0;
+    overflow: hidden;
+    height: 40px;
+    position: relative;
+    border: none;
+}
+
+.coach-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    padding: 1px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.coach-badge--gold::before { background: linear-gradient(to right, #ffc702, transparent); }
+.coach-badge--silver::before { background: linear-gradient(to right, #cacaca, transparent); }
+.coach-badge--blue::before { background: linear-gradient(to right, var(--bs-secondary), transparent); }
+
+.coach-badge__flag {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-left: -1px;
+    margin-top: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+.coach-badge__name {
+    padding-right: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Team Card (2nd–6th, same layout as 1st) ---------- */
+.rank-team-card {
+    max-width: 1220px;
+    margin: 0 auto;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rank-team-card .rank-first-watermark {
+    opacity: 0.08;
+}
+
+.rank-team-card--silver {
+    border-color: rgba(202, 202, 202, 0.2);
+}
+
+.rank-team-card--bronze {
+    border-color: rgba(223, 139, 65, 0.2);
+}
+
+.rank-team-card--blue {
+    border-color: rgba(31, 181, 253, 0.2);
+}
+
+.rank-team-card .player-card__portrait {
+    border-radius: 20px;
+}
+
+.rank-team-card .player-card__info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    margin-top: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.rank-team-card .player-card__info .player-card__name {
+    position: relative;
+    z-index: 2;
+}
+
+.rank-team-card .player-card__info .player-card__country {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- Mobile Team Layout (below MD) ---------- */
+@media (max-width: 767.98px) {
+    .rank-first-card,
+    .rank-team-card {
+        padding: 1rem;
+    }
+
+    .rank-section .d-flex.align-items-center {
+        flex-wrap: wrap;
+    }
+
+    .rank-medal {
+        width: 40px;
+        height: 40px;
+    }
+
+    .rank-first .rank-medal {
+        width: 56px;
+        height: 56px;
+    }
+
+    .rank-place-label {
+        font-size: 1rem;
+    }
+
+    .rank-first .rank-place-label {
+        font-size: 1.25rem;
+    }
+
+    .rank-team-name {
+        font-size: 1.125rem;
+    }
+
+    .rank-first .rank-team-name {
+        font-size: 1.25rem;
+    }
+
+    .rank-section .coach-badge {
+        display: none !important;
+    }
+
+    .rank-section .row {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 0.75rem;
+    }
+
+    .rank-section .row > [class*="col-"] {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .player-card__coach-col {
+        display: block !important;
+    }
+
+    .player-card {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .player-card:last-child {
+        border-bottom: none;
+    }
+
+    .player-card__team-logo {
+        display: none;
+    }
+
+    .player-card__portrait {
+        width: auto;
+        height: auto;
+        min-width: 0;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: none;
+        background: none;
+        overflow: visible;
+        margin-right: 0;
+    }
+
+    .player-card__portrait::after {
+        display: none;
+    }
+
+    .player-card__portrait > img {
+        display: none;
+    }
+
+    .player-card--gold .player-card__portrait {
+        border: none;
+        background: none;
+    }
+
+    .player-card--silver .player-card__portrait,
+    .player-card--bronze .player-card__portrait,
+    .player-card--blue .player-card__portrait {
+        border: none;
+        background: none;
+    }
+
+    .player-card__info {
+        display: flex !important;
+        position: static;
+        background: none;
+        padding: 0;
+        min-height: 0;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    .player-card--gold .player-card__info {
+        display: flex !important;
+        background: none;
+        position: static;
+        padding: 0;
+        min-height: 0;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    .player-card__name {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: #fff;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .player-card--gold .player-card__name {
+        color: #fff;
+    }
+
+    .player-card__country {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0 !important;
+        margin: 0;
+        order: -1;
+        white-space: nowrap;
+    }
+
+    .player-card__country img {
+        height: 16px;
+        width: auto;
+    }
+
+    .player-card--coach {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: none;
+        margin-top: 0.25rem;
+        padding-top: 0.75rem;
+    }
+
+    .player-card--coach .player-card__name::after {
+        content: " (Coach)";
+        font-size: 0.75rem;
+        font-weight: 400;
+        opacity: 0.7;
+    }
+
+    .rank-team-card .player-card__info {
+        position: static;
+        left: auto;
+        top: auto;
+        bottom: auto;
+        width: auto;
+        transform: none;
+        margin-left: 0;
+        background: none;
+        padding: 0;
+    }
+
+    .rank-team-card .player-card__info .player-card__name {
+        position: static;
+    }
+
+    .rank-team-card .player-card__info .player-card__country {
+        position: static;
+    }
+}
